@@ -16,6 +16,7 @@
     <script>(function(){var t;try{t=localStorage.getItem('theme');}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);})();</script>
     <link rel="stylesheet" href="../shared/site.css">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="graph.css">
 </head>
 <body>
     <a class="skip-link" href="#projects">Skip to projects</a>
@@ -333,6 +334,18 @@
             </div>
         </section>
 
+        <section id="connections" hidden>
+            <div class="wrap">
+                <h2>How it all connects</h2>
+                <p class="section-lede">Every project, its group and the topics it shares with the others. Drag the dots around, or pick one to see what it leads to.</p>
+                <div class="graph" id="graphBox">
+                    <div class="graph-legend" id="graphLegend" role="group" aria-label="Highlight a group"></div>
+                    <svg id="graphSvg" role="group" aria-label="Graph of projects, groups and topics. Use the arrow keys to move between dots."></svg>
+                    <p class="graph-info" id="graphInfo" aria-live="polite"></p>
+                </div>
+            </div>
+        </section>
+
         <section id="contact">
             <div class="wrap contact">
                 <div>
@@ -360,5 +373,7 @@
 
     <script src="../shared/site.js"></script>
     <script src="hub.js"></script>
+    <script src="graph-data.js"></script>
+    <script src="graph.js"></script>
 </body>
 </html>

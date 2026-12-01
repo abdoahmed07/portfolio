@@ -376,7 +376,7 @@ make run
 - HeroFight was originally a C# .NET 10 console application. The whole game engine was ported to JavaScript: same classes, same logic, same patterns, just running in the browser.
 - Projects 12 through 20 came from a separate summer sprint of independent side projects (real-time systems, graphics, interpreters, security, machine learning), each originally a full standalone project with its own repo, then adapted into a showcase page here.
 - Where a project's original form needs something a static site can't provide (a database, a raw socket, a GPU-scale render), the showcase page ports the actual algorithm or logic to JavaScript rather than faking the output, the neural network runs its real trained weights, the ray tracer runs the real path-tracing math, and so on.
-- Every page shares one simple design in `shared/`: a light and a dark theme that follow your system (with a toggle), one orange accent, and the same header and footer. The hub groups the projects into LTU courses, games, apps and websites, things built from scratch, and security, open source and writing, each with a screenshot of its demo.
+- Every page shares one simple design in `shared/`: a light and a dark theme that follow your system (with a toggle), one orange accent, and the same header and footer. The hub groups the projects into LTU courses, games, apps and websites, things built from scratch, and security, open source and writing, each with a screenshot of its demo. Under the cards, an interactive graph shows which topics the projects share.
 - The D0015E Arduino project and ethics assignment were co-authored with a classmate.
 
 ---
