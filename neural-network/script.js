@@ -1,7 +1,7 @@
 /* ════════════════════════════════════════════════════════════
    Neural Network, real trained MNIST weights, ported forward pass
    Mirrors neuralnet/layer.py + neuralnet/activations.py exactly.
-   These are the ACTUAL weights from training (97.4% test accuracy),
+   These are the ACTUAL weights from training (98.0% test accuracy),
    loaded from weights.js, not a simulation.
 ════════════════════════════════════════════════════════════ */
 

@@ -222,7 +222,7 @@ A complete tree-walking interpreter for Lox, a small dynamically-typed language,
 
 ### 15. Neural Network
 
-A feedforward neural network trained from scratch using only NumPy, no PyTorch, TensorFlow, or Keras. Forward pass, backpropagation, and mini-batch gradient descent all hand-derived. Trained on MNIST to 97.4% test accuracy. The showcase page exports the real trained weights and ports the forward pass to JavaScript, so drawing a digit runs genuine inference, not a simulation.
+A feedforward neural network trained from scratch using only NumPy, no PyTorch, TensorFlow, or Keras. Forward pass, backpropagation, and mini-batch gradient descent all hand-derived. Trained on MNIST to 98.0% test accuracy. The showcase page exports the real trained weights and ports the forward pass to JavaScript, so drawing a digit runs genuine inference, not a simulation.
 
 **Tech:** Python · NumPy · Flask (original web app) · real trained weights running client-side in JS
 
