@@ -19,7 +19,7 @@ var GRAPH_DATA = {
   },
   {
    "id": "more",
-   "name": "Security, open source and writing"
+   "name": "Security, experiments and writing"
   }
  ],
  "projects": [
@@ -256,11 +256,11 @@ var GRAPH_DATA = {
   },
   {
    "id": "open-source",
-   "name": "socket.io fix",
+   "name": "Lost acks in socket.io",
    "group": "more",
-   "what": "A merged bug fix in a widely used real-time library. See the bug happen.",
+   "what": "What happens to a message when the connection drops? Tested with the real library.",
    "topics": [
-    "TypeScript",
+    "JavaScript",
     "Real-time and WebSockets",
     "Testing",
     "Networking"
@@ -270,7 +270,7 @@ var GRAPH_DATA = {
    "id": "technical-writing",
    "name": "Field Notes",
    "group": "more",
-   "what": "Five posts on what I learned building and deploying apps.",
+   "what": "Four posts on what I learned building and deploying apps.",
    "topics": [
     "Writing",
     "Node.js",

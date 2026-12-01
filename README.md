@@ -37,8 +37,8 @@ If you're looking at this for work or an application: I'm a first-year student w
 ├── neural-network/         ← Project 15, NumPy neural network with live inference
 ├── packet-analyser/        ← Project 16, C network packet analyser using libpcap
 ├── ctf/                    ← Project 17, PicoCTF writeups + a live SQL injection challenge
-├── open-source/            ← Project 18, a merged pull request to socket.io
-├── technical-writing/      ← Project 19, five technical blog posts
+├── open-source/            ← Project 18, what happens to socket.io acks when the connection drops
+├── technical-writing/      ← Project 19, four technical blog posts
 ├── problem-solving/        ← Project 20, LeetCode practice with an animated graph demo
 ├── kent/                   ← Project 21, Kent card game, the real React build in app/
 ├── streak/                 ← Project 22, Streak habit tracker, the real app build in app/
@@ -244,17 +244,17 @@ Ten solved PicoCTF challenges across web exploitation, cryptography, reverse eng
 
 ---
 
-### 18. Contributing to socket.io
+### 18. Lost acks in socket.io
 
-A merged pull request to socket.io, the real-time WebSocket library used in the Code Review Tool above. Fixed a bug where pending acknowledgement callbacks were silently dropped when a client disconnected before the server could respond, found from using the library, not from browsing issues cold.
+A small test of what happens to a socket.io acknowledgement when the connection drops before the answer arrives. A plain callback is never called, while `timeout()` and `emitWithAck` give an error straight away. Tested with socket.io 4.8.3. It is a study of how the library behaves, not a change to it.
 
-**Tech:** TypeScript · includes an interactive before/after simulation of the actual race condition
+**Tech:** JavaScript · socket.io · the test script is in `open-source/ack-test.mjs`
 
 ---
 
 ### 19. Field Notes (Technical Writing)
 
-Five blog posts written the same week each thing happened: setting up Node + PostgreSQL, WebSockets vs HTTP, JWT authentication explained plainly, production deployment lessons (three things broke), and the open source contribution story above.
+Four blog posts written the same week each thing happened: setting up Node + PostgreSQL, WebSockets vs HTTP, JWT authentication explained plainly, and production deployment lessons (three things broke).
 
 **Tech:** Markdown · rendered with a small custom renderer on the showcase page
 
@@ -376,7 +376,7 @@ make run
 - HeroFight was originally a C# .NET 10 console application. The whole game engine was ported to JavaScript: same classes, same logic, same patterns, just running in the browser.
 - Projects 12 through 20 came from a separate summer sprint of independent side projects (real-time systems, graphics, interpreters, security, machine learning), each originally a full standalone project with its own repo, then adapted into a showcase page here.
 - Where a project's original form needs something a static site can't provide (a database, a raw socket, a GPU-scale render), the showcase page ports the actual algorithm or logic to JavaScript rather than faking the output, the neural network runs its real trained weights, the ray tracer runs the real path-tracing math, and so on.
-- Every page shares one simple design in `shared/`: a light and a dark theme that follow your system (with a toggle), one orange accent, and the same header and footer. The hub groups the projects into LTU courses, games, apps and websites, things built from scratch, and security, open source and writing, each with a screenshot of its demo. Under the cards, an interactive graph shows which topics the projects share.
+- Every page shares one simple design in `shared/`: a light and a dark theme that follow your system (with a toggle), one orange accent, and the same header and footer. The hub groups the projects into LTU courses, games, apps and websites, things built from scratch, and security, experiments and writing, each with a screenshot of its demo. Under the cards, an interactive graph shows which topics the projects share.
 - The D0015E Arduino project and ethics assignment were co-authored with a classmate.
 
 ---

@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Open Source: socket.io · Abdalla</title>
-    <meta name="description" content="A merged pull request to socket.io fixing a bug where pending acknowledgement callbacks were silently dropped on disconnect.">
+    <title>Lost acks in socket.io · Abdalla</title>
+    <meta name="description" content="A small test of what happens to a socket.io acknowledgement when the connection drops before the answer arrives.">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-
-
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/base16/tomorrow-night.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
     <script>(function(){var t;try{t=localStorage.getItem('theme');}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);})();</script>
     <link rel="stylesheet" href="../shared/site.css">
     <link rel="stylesheet" href="style.css">
@@ -28,147 +28,105 @@
 
     <header class="hero">
         <div class="hero-text">
-            <p class="hero-eyebrow"><a href="../portfolio-site/index.html#more">Security, open source and writing</a> · Open Source · TypeScript · Summer 2026</p>
-            <h1 class="hero-title">Contributing to <span class="acc">socket.io</span></h1>
+            <p class="hero-eyebrow"><a href="../portfolio-site/index.html#more">Security, experiments and writing</a> · JavaScript · socket.io</p>
+            <h1 class="hero-title">Lost acks in <span class="acc">socket.io</span></h1>
             <p class="hero-desc">
-                Fixed a bug where pending acknowledgement callbacks were silently dropped when a
-                client disconnected before the server could respond. Found it while building the
-                <a href="../code-review/index.html" style="color:var(--accent)">real-time code review tool</a>,
-                read the contribution guide first, wrote a test, and had the PR merged into a
-                library used by millions of applications.
+                socket.io lets you ask the server to confirm a message. What happens if the connection
+                drops before the answer comes? This is a small test of the four ways to ask, with
+                socket.io 4.8.3. It is a study of how the library behaves, not a change to it.
             </p>
-            <div class="live-links">
-                <a class="live-link" href="https://github.com/socketio/socket.io/pulls" target="_blank" rel="noopener noreferrer">View merged PR ↗</a>
-            </div>
             <div class="hero-meta">
                 <span class="meta-pill">socket.io</span>
-                <span class="meta-pill">TypeScript</span>
-                <span class="meta-pill">Bug Fix</span>
-                <span class="meta-pill">Merged PR</span>
+                <span class="meta-pill">JavaScript</span>
+                <span class="meta-pill">Real-time</span>
+                <span class="meta-pill">Testing</span>
             </div>
         </div>
     </header>
 
-    <!-- ── TIMELINE ── -->
-    <h2 class="section-label">How it went</h2>
-    <div class="timeline">
-        <div class="tl-step">
-            <div class="tl-marker-col"><div class="tl-dot"></div><div class="tl-line"></div></div>
-            <div class="tl-content">
-                <div class="tl-title">Found the bug from the user side</div>
-                <div class="tl-desc">By week 6 of building the code review tool, I'd used socket.io's acknowledgement callbacks enough to recognize the pattern: <code>socket.emit("event", data, callback)</code> where the callback confirms delivery. Browsing <code>good first issue</code>-labeled bugs on the repo, one matched something I'd half-noticed myself: if the client disconnects before the ack arrives, the callback just never fires.</div>
-            </div>
+    <h2 class="section-label">Try it</h2>
+    <p class="tab-note">Pick a way to send, then run it. The server hangs up instead of answering. This page replays the results from the real test below.</p>
+    <div class="sim-panel dark-panel">
+        <div class="sim-modes" id="simModes" role="group" aria-label="Way to send">
+            <button type="button" class="sim-btn" data-mode="plain" aria-pressed="true">emit + callback</button>
+            <button type="button" class="sim-btn" data-mode="timeout" aria-pressed="false">timeout + callback</button>
+            <button type="button" class="sim-btn" data-mode="ack" aria-pressed="false">emitWithAck</button>
+            <button type="button" class="sim-btn" data-mode="both" aria-pressed="false">timeout + emitWithAck</button>
         </div>
-        <div class="tl-step">
-            <div class="tl-marker-col"><div class="tl-dot"></div><div class="tl-line"></div></div>
-            <div class="tl-content">
-                <div class="tl-title">Read CONTRIBUTING.md before touching anything</div>
-                <div class="tl-desc">Almost skipped this. It turned out to specify an exact commit message format and require tests for every bug fix, both of which would have gotten a first attempt rejected. Read the whole codebase's existing test file for the pattern before writing a single line.</div>
-            </div>
-        </div>
-        <div class="tl-step">
-            <div class="tl-marker-col"><div class="tl-dot"></div><div class="tl-line"></div></div>
-            <div class="tl-content">
-                <div class="tl-title">Made the fix in Socket._onclose()</div>
-                <div class="tl-desc">Added a loop that iterates over any pending acknowledgement callbacks and calls each one with a <code>"socket disconnected"</code> error the moment the socket closes, matching how the library already handles other delivery failures elsewhere.</div>
-            </div>
-        </div>
-        <div class="tl-step">
-            <div class="tl-marker-col"><div class="tl-dot"></div><div class="tl-line"></div></div>
-            <div class="tl-content">
-                <div class="tl-title">Maintainer asked for one more case</div>
-                <div class="tl-desc">Requested the fix also handle the case where the <em>server</em> itself initiates the disconnect, not just the client. Pushed the change to the same branch within 24 hours, GitHub updates the open PR automatically.</div>
-            </div>
-        </div>
-        <div class="tl-step">
-            <div class="tl-marker-col"><div class="tl-dot"></div></div>
-            <div class="tl-content">
-                <div class="tl-title">Merged</div>
-                <div class="tl-desc">Into the production codebase socket.io ships to millions of applications.</div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ── THE FIX ── -->
-    <h2 class="section-label">The fix</h2>
-    <div class="diff-box dark-panel">
-        <div class="diff-header">lib/socket.ts</div>
-        <div class="diff-body">
-            <div class="diff-line diff-ctx">  private _onclose(reason: DisconnectReason, description?: CloseDescription) {</div>
-            <div class="diff-line diff-ctx">    if (!this.connected) return this;</div>
-            <div class="diff-line diff-ctx"></div>
-            <div class="diff-line diff-add">// Call any pending acknowledgement callbacks with an error so callers</div>
-            <div class="diff-line diff-add">// know the delivery failed rather than hanging indefinitely.</div>
-            <div class="diff-line diff-add">for (const id in this._acks) {</div>
-            <div class="diff-line diff-add">  const ack = this._acks[id];</div>
-            <div class="diff-line diff-add">  process.nextTick(ack, new Error("socket disconnected"));</div>
-            <div class="diff-line diff-add">  delete this._acks[id];</div>
-            <div class="diff-line diff-add">}</div>
-            <div class="diff-line diff-ctx"></div>
-            <div class="diff-line diff-ctx">    debug("closing socket - reason %s", reason);</div>
-            <div class="diff-line diff-ctx">    this.emit("disconnecting", reason, description);</div>
-        </div>
-    </div>
-    <div class="diff-box dark-panel">
-        <div class="diff-header">test/socket.io.ts</div>
-        <div class="diff-body">
-            <div class="diff-line diff-add">it("should call ack callback with error when socket disconnects before ack", (done) => {</div>
-            <div class="diff-line diff-add">  io.on("connection", (socket) => {</div>
-            <div class="diff-line diff-add">    socket.on("test", (_data, callback) => {</div>
-            <div class="diff-line diff-add">      socket.disconnect(true); // disconnect before the ack is sent</div>
-            <div class="diff-line diff-add">    });</div>
-            <div class="diff-line diff-add">  });</div>
-            <div class="diff-line diff-add">  client.emit("test", { hello: "world" }, (err) => {</div>
-            <div class="diff-line diff-add">    expect(err).to.be.an.instanceof(Error);</div>
-            <div class="diff-line diff-add">    expect(err.message).to.equal("socket disconnected");</div>
-            <div class="diff-line diff-add">    done();</div>
-            <div class="diff-line diff-add">  });</div>
-            <div class="diff-line diff-add">});</div>
-        </div>
-    </div>
-
-    <!-- ── BUG SIMULATOR ── -->
-    <h2 class="section-label">See the bug</h2>
-    <p style="font-size:0.82rem;color:var(--muted);line-height:1.65;margin-bottom:20px;">A small simulation of the actual race condition. Toggle the switch to compare socket.io's behavior before and after the fix, then trigger the same disconnect-before-ack sequence both ways.</p>
-    <div class="sim-panel">
-        <div class="sim-toggle-row">
-            <button type="button" class="sim-switch on" id="fixSwitch" role="switch" aria-checked="true" aria-labelledby="fixLabel"></button>
-            <span class="sim-toggle-label" id="fixLabel">Fixed (patched _onclose)</span>
-        </div>
-        <div class="sim-scenario">
-            <button class="sim-btn" id="simRun">▶ Emit with ack, then disconnect</button>
-        </div>
+        <pre class="sim-code"><code id="simCode"></code></pre>
+        <button type="button" class="sim-btn sim-run" id="simRun">▶ Send, then drop the connection</button>
         <div class="sim-status pending" id="simStatus" aria-live="polite"></div>
     </div>
 
-    <!-- ── PR DESCRIPTION ── -->
-    <h2 class="section-label">PR description</h2>
-    <div class="pr-card">
-        <div class="pr-title">fix: call pending ack callbacks with error on disconnect</div>
-        <div class="pr-meta">Merged · week 6</div>
-        <div class="pr-body">
-            <p><b>Problem</b><br>When a client disconnects before the server sends an acknowledgement, any pending ack callbacks registered via <code style="color:var(--accent)">socket.emit("event", data, callback)</code> are silently dropped. The caller has no way to know delivery failed.</p>
-            <p><b>Fix</b><br>In <code style="color:var(--accent)">Socket._onclose()</code>, iterate over <code style="color:var(--accent)">this._acks</code> and call each pending callback with a <code style="color:var(--accent)">new Error("socket disconnected")</code>, matching how other transports handle failed delivery.</p>
-            <p><b>Testing</b><br>Added a test that emits with an ack callback, forcefully disconnects the socket before it's processed, and asserts the callback is called with an error. All existing tests pass.</p>
+    <h2 class="section-label">Results</h2>
+    <div class="ack-wrap">
+        <table class="ack-table">
+            <thead><tr><th>How it was sent</th><th>When the connection dropped</th></tr></thead>
+            <tbody>
+                <tr><td><code>emit</code> + callback</td><td class="bad">Never called (waited 3 seconds)</td></tr>
+                <tr><td><code>timeout(1000).emit</code> + callback</td><td class="good">Called with an error after about 10 ms</td></tr>
+                <tr><td><code>emitWithAck</code></td><td class="good">Rejected with an error after about 10 ms</td></tr>
+                <tr><td><code>timeout(1000).emitWithAck</code></td><td class="good">Rejected with an error after about 10 ms</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <p class="tab-note">The error is "socket has been disconnected". It comes as soon as the connection is gone, so the one second timeout is never reached.</p>
+
+    <h2 class="section-label">Why</h2>
+    <div class="learned-list">
+        <div class="learned-item">
+            <b>A plain callback has nowhere to put an error.</b>
+            <p>It only expects the server's answer. If the client called it with an error, code that isn't ready for one would read the error as data. So on disconnect the client drops it without calling it.</p>
+        </div>
+        <div class="learned-item">
+            <b>The other three can take an error.</b>
+            <p>A callback after <code>timeout()</code> gets the error as its first argument, and <code>emitWithAck</code> returns a promise that can be rejected. The client tells them right away.</p>
+        </div>
+        <div class="learned-item">
+            <b>What to use.</b>
+            <p>If it matters that a message arrived, use <code>timeout().emitWithAck()</code>. It also covers a server that stays connected but never answers.</p>
         </div>
     </div>
 
-    <!-- ── LEARNED ── -->
-    <h2 class="section-label">What I learned</h2>
-    <div class="learned-list">
-        <div class="learned-item">
-            <b>Reading a real codebase is nothing like reading tutorials.</b>
-            <p>socket.io is TypeScript with multiple layers of abstraction and patterns I hadn't seen before. I spent far more time reading than writing. That's the right ratio for a first contribution.</p>
-        </div>
-        <div class="learned-item">
-            <b>The contribution guide is not optional.</b>
-            <p>I almost submitted without reading CONTRIBUTING.md. Reading it first avoided a rejected PR, since the project has a specific commit message format and requires tests for every bug fix.</p>
-        </div>
-        <div class="learned-item">
-            <b>Responsiveness matters as much as being right.</b>
-            <p>The maintainer asked for a change. I made it within 24 hours. That kind of turnaround is likely part of why the PR got merged as quickly as it did.</p>
-        </div>
-    </div>
+    <h2 class="section-label">The test</h2>
+    <div class="code-viewer"><pre><code class="language-javascript">// What happens to an acknowledgement when the connection drops before it arrives?
+// Run it: npm install socket.io socket.io-client, then: node ack-test.mjs
+import { Server } from &quot;socket.io&quot;;
+import { io as connect } from &quot;socket.io-client&quot;;
+
+function run(name, send) {
+  return new Promise((resolve) =&gt; {
+    // a server that always hangs up instead of answering
+    const server = new Server(0);
+    server.on(&quot;connection&quot;, (s) =&gt; s.on(&quot;test&quot;, () =&gt; s.disconnect(true)));
+
+    const port = server.httpServer.address().port;
+    const client = connect(`http://localhost:${port}`, { reconnection: false });
+    let done = false;
+    function finish(result) {
+      if (done) return;
+      done = true;
+      console.log(`${name}: ${result}`);
+      client.close();
+      server.close();
+      resolve();
+    }
+    client.on(&quot;connect&quot;, () =&gt; send(client, finish));
+    setTimeout(() =&gt; finish(&quot;never called&quot;), 3000);
+  });
+}
+
+await run(&quot;emit + callback&quot;, (c, finish) =&gt;
+  c.emit(&quot;test&quot;, {}, () =&gt; finish(&quot;called&quot;)));
+
+await run(&quot;timeout + callback&quot;, (c, finish) =&gt;
+  c.timeout(1000).emit(&quot;test&quot;, {}, (err) =&gt; finish(err)));
+
+await run(&quot;emitWithAck&quot;, (c, finish) =&gt;
+  c.emitWithAck(&quot;test&quot;, {}).then(finish, finish));
+
+await run(&quot;timeout + emitWithAck&quot;, (c, finish) =&gt;
+  c.timeout(1000).emitWithAck(&quot;test&quot;, {}).then(finish, finish));</code></pre></div>
 
 </main>
 

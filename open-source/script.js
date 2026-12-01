@@ -1,48 +1,48 @@
-/* ════════════════════════════════════════════════════════════
-   Open Source Contribution, socket.io
-   A small interactive simulation of the actual bug: before the fix,
-   an ack callback registered before a disconnect never fires again.
-   After the fix, _onclose() calls it with an error immediately.
-════════════════════════════════════════════════════════════ */
-
+/* Lost acks in socket.io.
+   Replays the results of ack-test.mjs, which ran against the real library (socket.io 4.8.3). */
 (function () {
-    var fixed = true;
-    var switchEl = document.getElementById('fixSwitch');
-    var statusEl = document.getElementById('simStatus');
-    var pendingTimer = null;
+    var MODES = {
+        plain: {
+            code: 'socket.emit("test", data, (answer) => {\n  // only runs if the server answers\n});',
+            cls: 'hung', text: '✗ The callback is never called. No error, nothing. You can\'t tell that the message was lost.'
+        },
+        timeout: {
+            code: 'socket.timeout(1000).emit("test", data, (err, answer) => {\n  if (err) retry();\n});',
+            cls: 'resolved', text: '✓ The callback gets an error: socket has been disconnected.'
+        },
+        ack: {
+            code: 'try {\n  const answer = await socket.emitWithAck("test", data);\n} catch (err) {\n  retry();\n}',
+            cls: 'resolved', text: '✓ The promise is rejected: socket has been disconnected.'
+        },
+        both: {
+            code: 'try {\n  const answer = await socket.timeout(1000).emitWithAck("test", data);\n} catch (err) {\n  retry();\n}',
+            cls: 'resolved', text: '✓ The promise is rejected: socket has been disconnected. It would also be rejected if the server never answered.'
+        }
+    };
+    var mode = 'plain', timer = null;
+    var modes = document.getElementById('simModes');
+    var status = document.getElementById('simStatus');
 
-    function setStatus(cls, text) {
-        statusEl.className = 'sim-status ' + cls;
-        statusEl.textContent = text;
+    function say(cls, text) { status.className = 'sim-status ' + cls; status.textContent = text; }
+    function pick(key) {
+        mode = key;
+        clearTimeout(timer);
+        modes.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.mode === key)); });
+        document.getElementById('simCode').textContent = MODES[key].code;
+        say('pending', 'Nothing sent yet.');
     }
-
-    switchEl.addEventListener('click', function () {
-        fixed = !fixed;
-        switchEl.classList.toggle('on', fixed);
-        switchEl.setAttribute('aria-checked', String(fixed));
-        document.getElementById('fixLabel').textContent = fixed ? 'Fixed (patched _onclose)' : 'Before the fix (original code)';
-        clearTimeout(pendingTimer);
-        setStatus('pending', 'Click "Emit with ack" to try it.');
+    modes.addEventListener('click', function (e) {
+        var b = e.target.closest('button');
+        if (b) pick(b.dataset.mode);
     });
-
     document.getElementById('simRun').addEventListener('click', function () {
-        clearTimeout(pendingTimer);
-        setStatus('pending', 'Client: socket.emit("test", data, callback) ... waiting for ack ...');
-
-        // Simulate the disconnect happening right before the server processes the ack,
-        // the exact race condition the bug report described.
-        pendingTimer = setTimeout(function () {
-            setStatus('pending', 'Server: socket.disconnect(true) called before the ack was sent...');
-
-            pendingTimer = setTimeout(function () {
-                if (fixed) {
-                    setStatus('resolved', '✓ callback(new Error("socket disconnected")), the caller knows delivery failed and can retry or alert the user.');
-                } else {
-                    setStatus('hung', '✕ callback is never called. No error, no timeout, nothing. The caller has no way to know the message was lost.');
-                }
-            }, 900);
+        clearTimeout(timer);
+        say('pending', 'Client: sent, waiting for the answer...');
+        timer = setTimeout(function () {
+            say('pending', 'Server: disconnected before answering...');
+            timer = setTimeout(function () { say(MODES[mode].cls, MODES[mode].text); }, 900);
         }, 700);
     });
-
-    setStatus('pending', 'Click "Emit with ack" to try it.');
+    pick('plain');
+    if (window.hljs) hljs.highlightElement(document.querySelector('.code-viewer code'));
 })();

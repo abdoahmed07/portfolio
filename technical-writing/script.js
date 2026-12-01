@@ -240,56 +240,7 @@ After that, connections stayed alive reliably.
 
 ## What I'd do differently next time
 
-Start with the production environment variables from day one. Also: set up logging early. Half my debugging time was spent reading Railway logs trying to figure out what was happening. A structured logger like \`winston\` makes this much easier.
-
-Next post: my experience contributing to socket.io as a second-year student.` },
-
-    { title: 'How I contributed to an open source project as a second-year student', excerpt: "What I did, what surprised me, and what I'd tell other students who want to do the same.", md:
-`Here's exactly what I did, what surprised me, and what I'd tell other students who want to do the same.
-
----
-
-I contributed a bug fix to socket.io, the real-time WebSocket library I'd been using all summer in my code review app. Here's the whole thing from start to finish.
-
-## How I found the issue
-
-I filtered GitHub issues by \`good first issue\` and read through about 15 before finding one that made sense to me: when a client calls \`socket.emit("event", data, callback)\` and disconnects before the server sends the acknowledgement, the callback was silently dropped.
-
-I understood this bug because I'd been thinking about socket acknowledgements while building my own project. That's what made it the right issue to pick, not the easiest one, just the one I already had context for.
-
-I commented: *"Hi, I'd like to work on this. I'm a computer engineering student familiar with Socket.io. Is this still open?"* One sentence, professional. They said yes.
-
-## Reading the codebase
-
-Before writing a single line of code, I cloned the repo and just read it for a few days while working on other things. The socket.io codebase is TypeScript with multiple packages in a monorepo. I had to learn where the socket class lives, how the event/ack system is structured, and their conventions for error handling.
-
-Reading is the actual work. Writing the fix took maybe 30 minutes. Understanding the codebase well enough to know where the fix should go took much longer.
-
-## The fix itself
-
-In \`Socket._onclose()\`, I added a loop that calls any pending acknowledgement callbacks with an error when the socket closes:
-\`\`\`typescript
-for (const id in this._acks) {
-  const ack = this._acks[id];
-  process.nextTick(ack, new Error("socket disconnected"));
-  delete this._acks[id];
-}
-\`\`\`
-I also wrote a test, the project requires one for every bug fix, CONTRIBUTING.md says so explicitly.
-
-## What surprised me
-
-**The maintainers are just people.** I was nervous opening the PR, expecting it to be judged harshly or ignored. Instead, a maintainer reviewed it within three days, left clear feedback, and was genuinely helpful.
-
-**Responsiveness matters as much as code quality.** When asked for a change, I made it within 24 hours. They explicitly thanked me for the quick turnaround.
-
-**Reading the diff of the last 10 merged PRs in that file first was worth it.** It told me the naming conventions and comment style they expected, so my PR matched the codebase's own style.
-
-## What I'd tell other students
-
-Pick an issue in something you actually use, that context is worth more than picking the "easiest" one. Read CONTRIBUTING.md completely before touching any code. Start with something small, a bug fix, a missing test. The goal of your first PR is to learn the process, not redesign the architecture.
-
-And if your PR gets rejected or the issue gets closed by someone else, that's fine. It's not personal. Pick another issue.` },
+Start with the production environment variables from day one. Also: set up logging early. Half my debugging time was spent reading Railway logs trying to figure out what was happening. A structured logger like \`winston\` makes this much easier.` },
 ];
 
 /* ════════════════════════════════════════════════════════════
