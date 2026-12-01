@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Code Review Tool · Abdalla</title>
-    <meta name="description" content="A collaborative real-time code review web app: React, Node, Express, PostgreSQL, Socket.io, and JWT auth, deployed on Vercel and Railway.">
+    <meta name="description" content="A collaborative real-time code review web app: React, Node, Express, PostgreSQL, Socket.io, and JWT auth, deployed on Vercel and Render.">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
 
@@ -36,12 +36,11 @@
             <p class="hero-desc">
                 A collaborative web app for inline code commenting with live updates. Paste or
                 upload code, share the link, and leave comments on specific lines. Comments appear
-                instantly for everyone viewing the same snippet, no refresh. Full-stack, deployed,
-                and actually running in production.
+                instantly for everyone viewing the same snippet, no refresh. Full-stack, with its own
+                server and database. The free server sleeps when nobody uses it, so the first visit can take a minute.
             </p>
             <div class="live-links">
                 <a class="live-link" href="https://codereview-rho.vercel.app" target="_blank" rel="noopener noreferrer">▶ Live App ↗</a>
-                <a class="live-link" href="https://sides-production.up.railway.app" target="_blank" rel="noopener noreferrer">⚙ Backend API ↗</a>
             </div>
             <div class="hero-meta">
                 <span class="meta-pill">React + Vite</span>
@@ -88,12 +87,12 @@
 
         <div class="stack-table">
             <div class="stack-row"><div class="stack-layer">Backend</div><div class="stack-tech">Node.js + Express</div></div>
-            <div class="stack-row"><div class="stack-layer">Database</div><div class="stack-tech">PostgreSQL (Railway)</div></div>
+            <div class="stack-row"><div class="stack-layer">Database</div><div class="stack-tech">PostgreSQL (Neon)</div></div>
             <div class="stack-row"><div class="stack-layer">Real-time</div><div class="stack-tech">Socket.io</div></div>
             <div class="stack-row"><div class="stack-layer">Frontend</div><div class="stack-tech">React + Vite</div></div>
             <div class="stack-row"><div class="stack-layer">Styling</div><div class="stack-tech">Tailwind CSS</div></div>
             <div class="stack-row"><div class="stack-layer">Auth</div><div class="stack-tech">JWT + bcryptjs</div></div>
-            <div class="stack-row"><div class="stack-layer">Deployment</div><div class="stack-tech">Railway (backend + DB) · Vercel (frontend)</div></div>
+            <div class="stack-row"><div class="stack-layer">Deployment</div><div class="stack-tech">Render (backend) · Neon (database) · Vercel (frontend)</div></div>
         </div>
 
         <div class="ds-grid">
@@ -114,8 +113,8 @@
             </div>
             <div class="ds-card">
                 <div class="ds-icon">🏗️</div>
-                <div class="ds-title">Railway + Vercel, not one platform</div>
-                <div class="ds-desc">Vercel's CDN is faster for static assets. Railway handles long-lived WebSocket connections better than serverless functions, which have timeouts that would kill a Socket.io connection mid-session.</div>
+                <div class="ds-title">Render + Vercel, not one platform</div>
+                <div class="ds-desc">Vercel's CDN is faster for static assets. Render runs a normal long-lived server, which WebSockets need, unlike serverless functions, which have timeouts that would kill a Socket.io connection mid-session.</div>
             </div>
         </div>
     </div>

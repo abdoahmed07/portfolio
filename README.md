@@ -1,6 +1,6 @@
 # Abdalla's Portfolio
 
-A personal portfolio website built from scratch during my first year of Computer Engineering (Datateknik) at Luleå University of Technology, plus a summer of independent side projects. I made everything here myself while learning: the design, the code, the interactive demos. Some projects are polished, some are rough around the edges, all of them are real.
+A personal portfolio website started in my first year of Computer Engineering (Datateknik) at Luleå University of Technology, plus a summer of independent side projects. I made everything here myself while learning: the design, the code, the interactive demos. Some projects are polished, some are rough around the edges, all of them are real.
 
 The portfolio is live at **[abdoahmed07.github.io/portfolio/portfolio-site/index.html](https://abdoahmed07.github.io/portfolio/portfolio-site/index.html)**. Every project links out from there.
 
@@ -10,7 +10,7 @@ The portfolio is live at **[abdoahmed07.github.io/portfolio/portfolio-site/index
 
 If you're a friend: this is basically a log of everything I've built so far. Click around and play with the demos.
 
-If you're looking at this for work or an application: I'm a first-year student who builds things to learn. I don't just read about concepts. I implement them. Every project here has a live interactive demo next to the code.
+If you're looking at this for work or an application: I'm a second-year student who builds things to learn. I don't just read about concepts. I implement them. Every project here has a live interactive demo next to the code.
 
 ---
 
@@ -198,9 +198,9 @@ Five labs, building up from a single logic gate to a full CPU:
 
 ### 12. Code Review Tool
 
-A collaborative web app for inline code commenting with live updates, built during the Summer 2026 project sprint. Paste or upload code, share the link, and leave comments on specific lines. Comments appear instantly for everyone viewing the same snippet, no refresh needed. Deployed and actually running in production.
+A collaborative web app for inline code commenting with live updates, built during the Summer 2026 project sprint. Paste or upload code, share the link, and leave comments on specific lines. Comments appear instantly for everyone viewing the same snippet, no refresh needed. The free server sleeps when nobody uses it.
 
-**Tech:** React + Vite · Node.js + Express · PostgreSQL · Socket.io · JWT auth · deployed on Railway (backend + DB) and Vercel (frontend)
+**Tech:** React + Vite · Node.js + Express · PostgreSQL · Socket.io · JWT auth · Render (backend), Neon (database) and Vercel (frontend)
 
 ---
 
@@ -381,4 +381,4 @@ make run
 
 ---
 
-_Abdalla · Computer Engineering Year 1 · Luleå University of Technology · 2025-2026_
+_Abdalla · Computer Engineering Year 2 · Luleå University of Technology_
