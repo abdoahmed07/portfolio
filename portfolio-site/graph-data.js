@@ -130,6 +130,20 @@ var GRAPH_DATA = {
    ]
   },
   {
+   "id": "hifz-tracker",
+   "name": "Hifz Tracker",
+   "group": "apps",
+   "what": "Plan and track memorizing the Quran, with an AI that can only suggest.",
+   "topics": [
+    "TypeScript",
+    "React",
+    "Databases",
+    "Authentication",
+    "Testing",
+    "Language models"
+   ]
+  },
+  {
    "id": "streak",
    "name": "Streak",
    "group": "apps",

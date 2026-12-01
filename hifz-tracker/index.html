@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hifz Tracker · Abdalla</title>
+    <meta name="description" content="Hifz Tracker: an app for memorizing the Quran. A tested planning engine works out the schedule, and an AI assistant can only suggest changes to it.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/base16/tomorrow-night.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+
+    <script>(function(){var t;try{t=localStorage.getItem('theme');}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);})();</script>
+    <link rel="stylesheet" href="../shared/site.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="pj">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav class="site-nav" aria-label="Main">
+    <a class="site-nav-name" href="../portfolio-site/index.html">Abdalla</a>
+    <div class="site-nav-right">
+        <a href="../portfolio-site/index.html#projects" class="site-nav-link">All projects</a>
+        <button class="theme-toggle" id="themeToggle" type="button"></button>
+    </div>
+</nav>
+
+<main class="page" id="main">
+
+    <header class="hero">
+        <div class="hero-text">
+            <p class="hero-eyebrow"><a href="../portfolio-site/index.html#apps">Apps and websites</a> · TypeScript · Claude API</p>
+            <h1 class="hero-title">Hifz <span class="acc">Tracker</span></h1>
+            <p class="hero-desc">
+                An app for memorizing the Quran. You set a goal, and it turns it into a daily routine
+                of new lines and revision. You can ask an AI assistant to change the plan, but it only
+                gets to suggest. A tested engine works out the dates and minutes, and nothing changes
+                until you accept it.
+            </p>
+            <div class="hero-meta">
+                <span class="meta-pill">TypeScript</span>
+                <span class="meta-pill">Next.js 16</span>
+                <span class="meta-pill">React 19</span>
+                <span class="meta-pill">Claude API</span>
+                <span class="meta-pill">Supabase</span>
+                <span class="meta-pill">PWA</span>
+                <span class="meta-pill">Vitest</span>
+            </div>
+            <p class="hz-live"><a class="btn btn-primary" href="https://hafiz-two.vercel.app" target="_blank" rel="noopener">Open the live app</a></p>
+        </div>
+    </header>
+
+    <div class="tabs">
+        <button class="tab-btn active" data-tab="plan">▶ Make a plan</button>
+        <button class="tab-btn" data-tab="ai">Check the AI</button>
+        <button class="tab-btn" data-tab="app">The app</button>
+        <button class="tab-btn" data-tab="code">Source code</button>
+    </div>
+
+    <!-- ── PLAN ── -->
+    <div class="tab-content active" id="tab-plan">
+        <p class="tab-note">
+            Pick a goal and how much you learn a day. The numbers come from the app's own planning
+            engine, running in your browser. It goes through every day until the goal is reached.
+        </p>
+        <div class="hz-panel dark-panel">
+            <div class="hz-plan">
+                <div class="hz-form">
+                    <label class="hz-field"><span>Goal</span>
+                        <select id="hzGoal">
+                            <option value="juz30">Juz 30 (the last part)</option>
+                            <option value="juz2930">Juz 29 and 30</option>
+                            <option value="kahf">Surah Al-Kahf</option>
+                            <option value="baqarah">Surah Al-Baqarah</option>
+                            <option value="quran">The whole Quran</option>
+                        </select>
+                    </label>
+                    <label class="hz-field"><span>New lines a day <b id="hzLinesOut">5</b></span>
+                        <input type="range" id="hzLines" min="1" max="30" value="5">
+                    </label>
+                    <div class="hz-field"><span id="hzDaysLbl">Study days</span>
+                        <div class="hz-days" id="hzDays" role="group" aria-labelledby="hzDaysLbl"></div>
+                    </div>
+                    <label class="hz-field"><span>Memorized before?</span>
+                        <select id="hzExp">
+                            <option value="beginner">First time</option>
+                            <option value="intermediate">Yes, some</option>
+                            <option value="advanced">Yes, a lot</option>
+                        </select>
+                    </label>
+                    <label class="hz-field"><span>Finish by (optional)</span>
+                        <input type="date" id="hzTarget">
+                    </label>
+                </div>
+                <div>
+                    <dl class="hz-stats" aria-live="polite">
+                        <div><dd id="hzFinish"></dd><dt>Finish date</dt></div>
+                        <div><dd id="hzStudy"></dd><dt>Days with new lines</dt></div>
+                        <div><dd id="hzNow"></dd><dt>Minutes a day, first four weeks</dt></div>
+                        <div><dd id="hzPeak"></dd><dt>Minutes on the busiest day</dt></div>
+                    </dl>
+                    <div class="hz-alt" id="hzAlt" aria-live="polite"></div>
+                    <div class="hz-map-head">
+                        <label for="hzTime" id="hzTimeLbl"></label>
+                        <input type="range" id="hzTime" min="0" max="100" value="50">
+                    </div>
+                    <div class="hz-map" id="hzMap" role="img" aria-label="The 604 pages of the Quran"></div>
+                    <ul class="hz-key">
+                        <li><i class="is-done"></i>Memorized by then</li>
+                        <li><i class="is-part"></i>Started</li>
+                        <li><i class="is-goal"></i>In the goal</li>
+                        <li><i></i>Not in the goal</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── AI ── -->
+    <div class="tab-content" id="tab-ai">
+        <p class="tab-note">
+            The assistant has to answer in JSON, and the app checks every answer before using it. No AI
+            is called on this page. These are example answers, good and bad, going through the app's
+            real checks. Someone has asked: "Can I learn 8 lines a day instead?" You can edit the answer too.
+        </p>
+        <div class="hz-panel dark-panel hz-ai">
+            <div class="hz-presets" id="hzPresets" role="group" aria-label="Example answers"></div>
+            <div class="hz-ai-body">
+                <label class="hz-field"><span>The AI's answer</span>
+                    <textarea id="hzReply" spellcheck="false" autocomplete="off"></textarea>
+                </label>
+                <div class="hz-result" id="hzResult" aria-live="polite"></div>
+            </div>
+        </div>
+        <div class="ds-grid">
+            <div class="ds-card"><div class="ds-title">Bounds on everything</div><div class="ds-desc">Every value has a limit, like 1 to 45 lines a day, real dates and surahs that exist. Unknown fields are refused.</div></div>
+            <div class="ds-card"><div class="ds-title">No made-up numbers</div><div class="ds-desc">A number in the answer must come from the engine, from your plan or from your own words. Any other number gets the answer rejected. It checks that the number is real, not what it is used for.</div></div>
+            <div class="ds-card"><div class="ds-title">Never Quran text</div><div class="ds-desc">Quran text is never written by the AI. An English answer with Arabic letters is refused. Arabic answers are checked against the Quran itself, on the server.</div></div>
+            <div class="ds-card"><div class="ds-title">One retry</div><div class="ds-desc">A refused answer goes back to the model once with the reason. If it fails again, you get a plain error and the plan stays as it was.</div></div>
+        </div>
+    </div>
+
+    <!-- ── APP ── -->
+    <div class="tab-content" id="tab-app">
+        <p class="tab-note">
+            The app works without an account, and your progress stays in your browser. You sign in to
+            sync between devices and to use the assistant. It can be installed on a phone and works offline.
+        </p>
+        <div class="hz-shots">
+            <figure><img src="img/today.jpg" width="585" height="1170" alt="The Today page, with the new lines for the day and the revision lists" loading="lazy"><figcaption>Today</figcaption></figure>
+            <figure><img src="img/progress.jpg" width="585" height="1170" alt="The Progress page, with a map of 604 pages and a look-ahead slider" loading="lazy"><figcaption>Progress</figcaption></figure>
+            <figure><img src="img/plan.jpg" width="585" height="1170" alt="The Plan page, where you pick the goal, the amount and the days" loading="lazy"><figcaption>Plan</figcaption></figure>
+        </div>
+        <p class="app-open"><a href="https://hafiz-two.vercel.app" target="_blank" rel="noopener">Open Hifz Tracker</a></p>
+    </div>
+
+    <!-- ── CODE ── -->
+    <div class="tab-content" id="tab-code">
+        <p class="tab-note">
+            The plan rules are plain TypeScript with no UI, no database and no clock. 196 tests cover the
+            engine, revision, syncing, the recitation check and the AI checks.
+        </p>
+        <div class="file-tabs">
+            <button class="file-tab active" data-file="engine">engine.ts</button>
+            <button class="file-tab" data-file="srs">srs.ts</button>
+            <button class="file-tab" data-file="validate">validate.ts</button>
+            <button class="file-tab" data-file="schemas">schemas.ts</button>
+            <button class="file-tab" data-file="test">ai-validation.test.ts</button>
+        </div>
+        <div class="code-viewer">
+            <pre><code id="codeBlock" class="language-typescript"></code></pre>
+        </div>
+    </div>
+
+    <!-- ── NOTES ── -->
+    <h2 class="section-label">How it's built</h2>
+    <div class="learned-list">
+        <div class="learned-item">
+            <b>The AI suggests, the engine decides.</b>
+            <p>The model can only return a small change to the plan. The engine applies it, works out the new dates and minutes, and shows before and after. You press Accept or nothing happens.</p>
+        </div>
+        <div class="learned-item">
+            <b>Revision follows your ratings.</b>
+            <p>A page rated Weak comes back the next day, Okay after three days, and Strong waits longer each time. No page waits longer than one full revision round.</p>
+        </div>
+        <div class="learned-item">
+            <b>Missed days don't pile up.</b>
+            <p>After a break you choose: move the plan forward, take a catch-up day, or pause new lines until revision is done.</p>
+        </div>
+        <div class="learned-item">
+            <b>It can listen to you recite.</b>
+            <p>It follows along word by word, with the phone's speech recognition or with a small model that runs on the device. It checks words, not pronunciation rules, and it can mishear.</p>
+        </div>
+    </div>
+
+</main>
+
+<footer class="site-footer">
+    <div class="site-footer-line">
+        <p>© 2026 Abdalla</p>
+        <a href="../portfolio-site/index.html#apps">All projects</a>
+    </div>
+</footer>
+
+
+<script src="../shared/site.js"></script>
+<script src="hifz-engine.js"></script>
+<script src="source.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

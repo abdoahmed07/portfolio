@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Hifz Tracker: an open book with a tick -->
+  <rect width="64" height="64" rx="14" fill="#15803d"/>
+  <path d="M32 21c-5-4-12-5-20-4v28c8-1 15 0 20 4 5-4 12-5 20-4V17c-8-1-15 0-20 4z" fill="#fff"/>
+  <path d="M32 22v25" stroke="#15803d" stroke-width="3"/>
+  <path d="M37 33l4 4 7-8" stroke="#15803d" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

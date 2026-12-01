@@ -42,7 +42,8 @@ If you're looking at this for work or an application: I'm a second-year student 
 ├── problem-solving/        ← Project 20, LeetCode practice with an animated graph demo
 ├── kent/                   ← Project 21, Kent card game, the real React build in app/
 ├── streak/                 ← Project 22, Streak habit tracker, the real app build in app/
-└── D0013E/                 ← Project 23, MIPS assembly course: decoder, pipeline, a multitasking kernel
+├── D0013E/                 ← Project 23, MIPS assembly course: decoder, pipeline, a multitasking kernel
+└── hifz-tracker/           ← Project 24, Quran memorization planner with an AI assistant, the real engine in the page
 ```
 
 Each project folder has its own page, script and styles, and they all share `shared/`. There's no build step. Serve the repo root (see below) so the `../shared/` paths work.
@@ -304,6 +305,16 @@ The showcase page has a four-week calendar you can tap, with the numbers worked 
 The showcase page decodes the hidden message with the real algorithm (ported from my C version), shows the pipeline hazard behind the speed-up, and runs a model of the multitasking kernel.
 
 **Tech:** MIPS assembly · C · Rust · SyncRim
+
+---
+
+### 24. Hifz Tracker
+
+An app for memorizing the Quran. You set a goal and it makes a daily routine of new lines and revision, which follows how you rate each page. An AI assistant (Claude) can suggest changes to the plan, but its answers are checked against strict schemas and limits, the numbers come from a tested engine, and nothing changes until you accept it. It works without an account, syncs if you sign in, installs on a phone and can check your recitation word by word. Live at [hafiz-two.vercel.app](https://hafiz-two.vercel.app).
+
+The showcase page runs the app's own planning engine and AI checks (bundled into `hifz-tracker/hifz-engine.js`). No AI is called there. 196 tests cover the original.
+
+**Tech:** TypeScript · Next.js 16 · React 19 · Claude API · Zod · Supabase · Dexie (IndexedDB) · PWA · Vitest
 
 ---
 
