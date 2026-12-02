@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D0012E: Algorithms and Data Structures · Abdalla</title>
+    <meta name="description" content="D0012E: sorting with two stacks, finding x + y = z in quadratic time, and a binary search tree that rebuilds itself to stay balanced. With the counts and timings from my own runs.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/base16/tomorrow-night.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+
+    <script>(function(){var t;try{t=localStorage.getItem('theme');}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);})();</script>
+    <link rel="stylesheet" href="../shared/site.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="pj">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav class="site-nav" aria-label="Main">
+    <a class="site-nav-name" href="../portfolio-site/index.html">Abdalla</a>
+    <div class="site-nav-right">
+        <a href="../portfolio-site/index.html#projects" class="site-nav-link">All projects</a>
+        <button class="theme-toggle" id="themeToggle" type="button"></button>
+    </div>
+</nav>
+
+<main class="page" id="main">
+
+    <header class="hero">
+        <div class="hero-text">
+            <p class="hero-uni">Luleå University of Technology</p>
+            <p class="hero-eyebrow"><a href="../portfolio-site/index.html#courses">LTU courses</a> · Python · Algorithms</p>
+            <h1 class="hero-title">D0012E<span class="acc">.</span></h1>
+            <p class="hero-desc">
+                Algorithms and data structures, with proofs and measurements. Sorting with nothing
+                but two stacks, finding three numbers where x + y = z in quadratic time, and a
+                binary search tree that rebuilds parts of itself to stay shallow. Each lab was done
+                in a group of three, with a written report for each.
+            </p>
+            <div class="hero-meta">
+                <span class="meta-pill">Python</span>
+                <span class="meta-pill">Linked lists</span>
+                <span class="meta-pill">Recursion</span>
+                <span class="meta-pill">Divide and conquer</span>
+                <span class="meta-pill">Search trees</span>
+                <span class="meta-pill">Analysis</span>
+            </div>
+        </div>
+    </header>
+
+    <h2 class="section-label">Course labs</h2>
+    <div class="labs-table">
+        <div class="lab-row">
+            <div class="lab-num">L1</div>
+            <div class="lab-info">
+                <div class="lab-title">Sorting a stack</div>
+                <div class="lab-desc">A stack on a linked list, and a sort that only uses two stacks and two extra values. We proved the worst case is n(3n − 1)/2 pushes, n(3n − 1)/2 pops and n(n − 1) comparisons, and it happens when the input is already sorted. The counts from our runs match it exactly.</div>
+            </div>
+        </div>
+        <div class="lab-row">
+            <div class="lab-num">L2</div>
+            <div class="lab-info">
+                <div class="lab-title">Recursion and divide and conquer</div>
+                <div class="lab-desc">Do three of the numbers satisfy x + y = z? First in Θ(n³), then in Θ(n²) by keeping the numbers sorted as they arrive. Then the maximum subarray sum in O(n), by returning four values from each half. Only indexing, arithmetic and while loops were allowed.</div>
+            </div>
+        </div>
+        <div class="lab-row">
+            <div class="lab-num">L3</div>
+            <div class="lab-info">
+                <div class="lab-title">A tree that stays balanced</div>
+                <div class="lab-desc">A binary search tree where no subtree may hold more than c of its parent's nodes. When one does, that part is rebuilt as a perfectly balanced tree. We measured the cost for six values of c on five kinds of input, up to 8,000 keys.</div>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="section-label">Interactive demos</h2>
+
+    <div class="tabs">
+        <button class="tab-btn active" data-tab="stack">▶ Sort a stack</button>
+        <button class="tab-btn" data-tab="triple">x + y = z</button>
+        <button class="tab-btn" data-tab="tree">Self-balancing tree</button>
+        <button class="tab-btn" data-tab="code">Source code</button>
+    </div>
+
+    <!-- ── LAB 1 ── -->
+    <div class="tab-content active" id="tab-stack">
+        <p class="tab-note">
+            The numbers start in stack U and end sorted in stack R, smallest on top. Anything in the way
+            goes back onto U. Step through it, or pick another input. Lab 1's code, ported to JavaScript.
+        </p>
+        <div class="al-panel dark-panel">
+            <div class="al-bar">
+                <div class="al-seg" id="stInput" role="group" aria-label="Input">
+                    <button type="button" data-kind="random" aria-pressed="true">Random</button>
+                    <button type="button" data-kind="sorted" aria-pressed="false">Sorted</button>
+                    <button type="button" data-kind="reverse" aria-pressed="false">Reverse</button>
+                </div>
+                <div class="al-bar-right">
+                    <button type="button" class="al-btn" id="stStep">Step</button>
+                    <button type="button" class="al-btn al-go" id="stPlay">Play</button>
+                    <button type="button" class="al-btn" id="stReset">Reset</button>
+                </div>
+            </div>
+            <div class="st-body">
+                <div class="st-stacks">
+                    <div class="st-col"><div class="st-stack" id="stU"></div><b>U</b></div>
+                    <div class="st-col"><div class="st-stack" id="stR"></div><b>R</b></div>
+                    <div class="st-regs">
+                        <div><span>x</span><b id="stX">·</b></div>
+                        <div><span>y</span><b id="stY">·</b></div>
+                    </div>
+                </div>
+                <dl class="al-stats" aria-live="polite">
+                    <div><dd id="stPush">0</dd><dt>Pushes</dt></div>
+                    <div><dd id="stPop">0</dd><dt>Pops</dt></div>
+                    <div><dd id="stCmp">0</dd><dt>Comparisons</dt></div>
+                    <div><dd id="stWorst"></dd><dt>Worst case for these 8: n(3n − 1)/2 pushes</dt></div>
+                </dl>
+            </div>
+            <p class="al-msg" id="stMsg" aria-live="polite"></p>
+        </div>
+        <div class="al-table-wrap">
+            <table class="al-table">
+                <caption>Our run with 4,000 numbers</caption>
+                <thead><tr><th scope="col">Input</th><th scope="col">Pushes</th><th scope="col">Comparisons</th><th scope="col">Time</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">Random</th><td>11,973,116</td><td>7,980,741</td><td>5.39 s</td></tr>
+                    <tr><th scope="row">Sorted (the worst case)</th><td>23,998,000</td><td>15,996,000</td><td>10.59 s</td></tr>
+                    <tr><th scope="row">Reverse (the best case)</th><td>7,999</td><td>3,999</td><td>0.0035 s</td></tr>
+                </tbody>
+            </table>
+            <p class="al-foot">23,998,000 is exactly 4000 × (3 × 4000 − 1) / 2, the worst case we proved.</p>
+        </div>
+    </div>
+
+    <!-- ── LAB 2 ── -->
+    <div class="tab-content" id="tab-triple">
+        <p class="tab-note">
+            Type some different numbers. Both versions answer the same question. The second keeps the
+            numbers it has seen sorted, so each new number needs one pass instead of a check against every pair.
+        </p>
+        <div class="al-panel dark-panel">
+            <div class="al-bar">
+                <label class="al-input"><span>Numbers</span><input id="trNums" value="1, 5, 9, 4, 20" spellcheck="false" autocomplete="off"></label>
+                <button type="button" class="al-btn" id="trPow">Worst case: 1, 2, 4, 8 …</button>
+            </div>
+            <div class="tr-body" aria-live="polite">
+                <div class="tr-card"><b>Θ(n³)</b><p id="trCubic"></p></div>
+                <div class="tr-card"><b>Θ(n²)</b><p id="trQuad"></p></div>
+                <div class="tr-card"><b>Max subarray, O(n)</b><p id="trMax"></p></div>
+            </div>
+            <div class="tr-grow">
+                <label for="trN" id="trNLbl"></label>
+                <input type="range" id="trN" min="5" max="60" value="30">
+                <div class="tr-bars" id="trBars"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── LAB 3 ── -->
+    <div class="tab-content" id="tab-tree">
+        <p class="tab-note">
+            Insert keys one at a time. When a subtree gets more than c of its parent's nodes, that part is
+            rebuilt perfectly balanced and flashes. A plain search tree with the same keys is shown in numbers next to it.
+        </p>
+        <div class="al-panel dark-panel">
+            <div class="al-bar">
+                <div class="al-seg" id="trOrder" role="group" aria-label="Order of the keys">
+                    <button type="button" data-kind="ascending" aria-pressed="true">Ascending</button>
+                    <button type="button" data-kind="random" aria-pressed="false">Random</button>
+                    <button type="button" data-kind="zigzag" aria-pressed="false">Zigzag</button>
+                </div>
+                <label class="al-input al-c"><span>c = <b id="tC">0.7</b></span><input type="range" id="tCIn" min="55" max="99" value="70"></label>
+                <div class="al-bar-right">
+                    <button type="button" class="al-btn" id="tNext">Insert next</button>
+                    <button type="button" class="al-btn al-go" id="tAll">Insert all</button>
+                    <button type="button" class="al-btn" id="tReset">Reset</button>
+                </div>
+            </div>
+            <svg id="tSvg" class="t-svg" role="img" aria-label="The tree D"></svg>
+            <dl class="al-stats al-stats-row" aria-live="polite">
+                <div><dd id="tKeys">0</dd><dt>Keys</dt></div>
+                <div><dd id="tH">0</dd><dt>Height of D</dt></div>
+                <div><dd id="tBst">0</dd><dt>Height of a plain tree</dt></div>
+                <div><dd id="tReb">0</dd><dt>Rebuilds</dt></div>
+                <div><dd id="tWork">0</dd><dt>Keys moved by rebuilds</dt></div>
+            </dl>
+        </div>
+        <div class="al-table-wrap">
+            <table class="al-table">
+                <caption>Our run with 8,000 keys: work per insert (comparisons and keys moved)</caption>
+                <thead><tr><th scope="col">Input</th><th scope="col">Plain tree</th><th scope="col">c = 0.55</th><th scope="col">c = 0.7</th><th scope="col">c = 0.8</th><th scope="col">c = 0.99</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">Random</th><td>15.5</td><td>18.9</td><td>13.4</td><td>12.9</td><td>15.1</td></tr>
+                    <tr><th scope="row">Ascending</th><td>3,999.5</td><td>62.7</td><td>33.2</td><td>28.5</td><td>75.0</td></tr>
+                    <tr><th scope="row">Almost sorted</th><td>2,449.0</td><td>62.4</td><td>32.7</td><td>27.9</td><td>57.1</td></tr>
+                </tbody>
+            </table>
+            <p class="al-foot">A low c rebuilds too often and a high c lets the tree get deep. Around 0.8 was cheapest in every input we tried.</p>
+        </div>
+    </div>
+
+    <!-- ── CODE ── -->
+    <div class="tab-content" id="tab-code">
+        <p class="tab-note">The lab files as we handed them in. The demos above are ports of these.</p>
+        <div class="file-tabs">
+            <button class="file-tab active" data-file="lab1">Lab1.py</button>
+            <button class="file-tab" data-file="lab2">lab2.py</button>
+            <button class="file-tab" data-file="lab3">lab3.py</button>
+        </div>
+        <div class="code-viewer">
+            <pre><code id="codeBlock" class="language-python"></code></pre>
+        </div>
+    </div>
+
+    <!-- ── NOTES ── -->
+    <h2 class="section-label">What I learned</h2>
+    <div class="learned-list">
+        <div class="learned-item">
+            <b>The worst case is not always the messy input.</b>
+            <p>For the stack sort, a sorted input is the slowest and a reversed one is the fastest. We proved the exact counts first, and the program then counted the same numbers to the last push.</p>
+        </div>
+        <div class="learned-item">
+            <b>Keeping something true saves a whole factor of n.</b>
+            <p>If the numbers seen so far stay sorted, each new number can be checked with two pointers in one pass. That turns Θ(n³) into Θ(n²).</p>
+        </div>
+        <div class="learned-item">
+            <b>Return more than you were asked for.</b>
+            <p>The maximum subarray becomes linear when each half also returns its total, its best start and its best end, so the two halves can be joined without looking at them again.</p>
+        </div>
+        <div class="learned-item">
+            <b>Expensive steps can be cheap on average.</b>
+            <p>Rebuilding a subtree costs a lot once, but it doesn't happen often. The constant c decides how often, and the measurements showed where the balance is.</p>
+        </div>
+    </div>
+
+</main>
+
+<footer class="site-footer">
+    <div class="site-footer-line">
+        <p>© 2026 Abdalla</p>
+        <a href="../portfolio-site/index.html#courses">All projects</a>
+    </div>
+</footer>
+
+
+<script src="../shared/site.js"></script>
+<script src="sources.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
