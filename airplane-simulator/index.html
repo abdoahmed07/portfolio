@@ -154,6 +154,23 @@
         </div>
     </div>
 
+    <!-- ── NOTES ── -->
+    <h2 class="section-label">What I learned</h2>
+    <div class="learned-list">
+        <div class="learned-item">
+            <b>Owning memory by hand.</b>
+            <p>Every plane in a queue is a node I allocate and delete myself. That means a destructor that clears the list, and no copying, because two queues pointing at the same nodes would delete them twice.</p>
+        </div>
+        <div class="learned-item">
+            <b>A simple structure can be the right one.</b>
+            <p>The landing queue is a sorted linked list, so adding a plane is O(n). With a few dozen planes that is fine, and taking the next one is O(1). A heap would be faster on paper and harder to read.</p>
+        </div>
+        <div class="learned-item">
+            <b>Simulations need clear rules for each step.</b>
+            <p>Every minute has to happen in the same order: burn fuel, free runways, then give them to waiting planes. If the order is loose, planes end up in the same place at the same time.</p>
+        </div>
+    </div>
+
 </main>
 
 <footer class="site-footer">

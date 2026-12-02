@@ -996,6 +996,23 @@ public class Item
         </div>
     </div>
 
+    <!-- ── NOTES ── -->
+    <h2 class="section-label">What I learned</h2>
+    <div class="learned-list">
+        <div class="learned-item">
+            <b>Let each class decide for itself.</b>
+            <p>Warrior, Mage and Rogue each have their own special move and escape chance. In a fight the code just calls the method. Levelling up still checks which class it is, and that should have been a method too.</p>
+        </div>
+        <div class="learned-item">
+            <b>Protect the values that matter.</b>
+            <p>Health has a private setter. Damage never takes it below zero, and healing never goes above the maximum.</p>
+        </div>
+        <div class="learned-item">
+            <b>Interfaces say what something can do.</b>
+            <p>IHealable marks the characters that are meant to be healed, and only players implement it. The base class also has a Heal method, so the split could be cleaner.</p>
+        </div>
+    </div>
+
 </main>
 
 <footer class="site-footer">

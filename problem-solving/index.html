@@ -116,6 +116,23 @@
         </div>
     </div>
 
+    <!-- ── NOTES ── -->
+    <h2 class="section-label">What I learned</h2>
+    <div class="learned-list">
+        <div class="learned-item">
+            <b>Register a node before its neighbors.</b>
+            <p>When cloning a graph, the copy has to be saved before going deeper. Otherwise a cycle never ends.</p>
+        </div>
+        <div class="learned-item">
+            <b>Two states are not enough to find a cycle.</b>
+            <p>Course Schedule needs three: not visited, in progress and done. Meeting a node that is in progress is a cycle, meeting one that is done is not.</p>
+        </div>
+        <div class="learned-item">
+            <b>A clear pattern beats a clever trick.</b>
+            <p>Number of Islands is only a search started once per island. Seeing that it is about connected parts is most of the solution.</p>
+        </div>
+    </div>
+
 </main>
 
 <footer class="site-footer">

@@ -273,6 +273,23 @@
         </div>
     </div>
 
+    <!-- ── NOTES ── -->
+    <h2 class="section-label">What I learned</h2>
+    <div class="learned-list">
+        <div class="learned-item">
+            <b>A processor is small parts put together.</b>
+            <p>The same full adder that adds two bits is used for the 32-bit ALU, for moving the program counter on by four, and for working out where a branch goes.</p>
+        </div>
+        <div class="learned-item">
+            <b>Control signals do the choosing.</b>
+            <p>Every instruction goes through the same hardware. The decoder only sets a few signals that pick register or constant, ALU or memory, and whether to write the result.</p>
+        </div>
+        <div class="learned-item">
+            <b>Addresses are cut and glued.</b>
+            <p>A branch uses a sign-extended offset times four, while a jump keeps the top bits of the program counter and fills in the rest. Getting one bit wrong sends the program somewhere else.</p>
+        </div>
+    </div>
+
 </main>
 
 <footer class="site-footer">

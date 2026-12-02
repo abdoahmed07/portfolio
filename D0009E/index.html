@@ -486,6 +486,20 @@ phoneBook().run()</code></pre>
         </div>
 
     </div>
+
+    <!-- ── NOTES ── -->
+    <h2 class="section-label">What I learned</h2>
+    <div class="learned-list">
+        <div class="learned-item">
+            <b>The right data structure removes code.</b>
+            <p>The word book was written three ways: two lists, tuples and a dict. With two lists, every insert and delete has to keep both in step. With a dict that problem is gone, and lookup is faster too.</p>
+        </div>
+        <div class="learned-item">
+            <b>Classes keep data and rules together.</b>
+            <p>In the phonebook, the numbers and the functions that change them live in one class, so the commands only call methods and never touch the data directly.</p>
+        </div>
+    </div>
+
 </main>
 
 <footer class="site-footer">

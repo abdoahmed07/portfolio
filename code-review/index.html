@@ -133,6 +133,23 @@
         </div>
     </div>
 
+    <!-- ── NOTES ── -->
+    <h2 class="section-label">What I learned</h2>
+    <div class="learned-list">
+        <div class="learned-item">
+            <b>Never trust what the client sends.</b>
+            <p>A socket message can contain anything, also from someone who is not using my page. The server checks every value before using it, because one unexpected type can take the whole server down for everyone.</p>
+        </div>
+        <div class="learned-item">
+            <b>Rooms make live updates simple.</b>
+            <p>Each snippet is a room. A new comment is sent only to the people in that room, and leaving has to be handled for closed tabs and lost connections too, or the viewer count goes wrong.</p>
+        </div>
+        <div class="learned-item">
+            <b>Working locally is only half of it.</b>
+            <p>Deployed, the frontend and backend have different addresses, so CORS, environment variables and the socket address all have to be right. None of that shows up on my own machine.</p>
+        </div>
+    </div>
+
 </main>
 
 <footer class="site-footer">

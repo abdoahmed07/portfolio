@@ -2410,6 +2410,26 @@ public class Main {
         </div>
     </div><!-- end lab6-projects -->
 
+    <!-- ── NOTES ── -->
+    <h2 class="section-label">What I learned</h2>
+    <div class="learned-list">
+        <div class="learned-item">
+            <b>What an ArrayList does for you.</b>
+            <p>It is an ordinary array that gets copied to a bigger one when it fills up. Writing it made it clear why adding at the end is cheap on average and removing from the middle is not.</p>
+        </div>
+        <div class="learned-item">
+            <b>Let the model not know about the screen.</b>
+            <p>In the room game the level only says that something changed. The window listens and redraws itself, so the rules never mention graphics.</p>
+        </div>
+        <div class="learned-item">
+            <b>Time can jump.</b>
+            <p>The car wash simulation does not count seconds. It takes the next event from a queue sorted by time and moves the clock straight to it.</p>
+        </div>
+        <div class="learned-item">
+            <b>A queue in a circle.</b>
+            <p>The FIFO queue wraps around with modulo, so nothing has to be shifted when the first element leaves.</p>
+        </div>
+    </div>
 
 </main>
 

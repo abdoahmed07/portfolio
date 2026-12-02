@@ -392,4 +392,15 @@ make run
 
 ---
 
+## License
+
+My own code is under the [MIT License](LICENSE). It does not cover:
+
+- Course material: lab instructions and code from my teachers at LTU, and the parts of D0015E I made with a classmate
+- Code that follows a book: the Lox interpreter (*Crafting Interpreters*) and the ray tracer (*Ray Tracing in One Weekend*), which follow the books' own licenses
+- Libraries inside the built apps (`kent/app/`, `streak/app/`, `hifz-tracker/hifz-engine.js`), which keep their own licenses
+- PDFs, photos and other pictures
+
+---
+
 _Abdalla · Computer Engineering Year 2 · Luleå University of Technology_
