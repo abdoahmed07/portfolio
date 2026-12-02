@@ -43,7 +43,8 @@ If you're looking at this for work or an application: I'm a second-year student 
 ├── kent/                   ← Project 21, Kent card game, the real React build in app/
 ├── streak/                 ← Project 22, Streak habit tracker, the real app build in app/
 ├── D0013E/                 ← Project 23, MIPS assembly course: decoder, pipeline, a multitasking kernel
-└── hifz-tracker/           ← Project 24, Quran memorization planner with an AI assistant, the real engine in the page
+├── hifz-tracker/           ← Project 24, Quran memorization planner with an AI assistant, the real engine in the page
+└── D0012E/                 ← Project 25, algorithms course: stack sort, x + y = z, a self-balancing tree
 ```
 
 Each project folder has its own page, script and styles, and they all share `shared/`. There's no build step. Serve the repo root (see below) so the `../shared/` paths work.
@@ -315,6 +316,22 @@ An app for memorizing the Quran. You set a goal and it makes a daily routine of 
 The showcase page runs the app's own planning engine and AI checks (bundled into `hifz-tracker/hifz-engine.js`). No AI is called there. 196 tests cover the original.
 
 **Tech:** TypeScript · Next.js 16 · React 19 · Claude API · Zod · Supabase · Dexie (IndexedDB) · PWA · Vitest
+
+---
+
+### 25. D0012E: Algorithms and Data Structures
+
+**Course:** D0012E at LTU. Group labs with proofs and measurements, written in Python.
+
+| Lab | What we built |
+| --- | --- |
+| 1 | A stack on a linked list, and a sort with only two stacks. Worst case proved and measured: n(3n − 1)/2 pushes, on an already sorted input |
+| 2 | x + y = z among n numbers in Θ(n³), then Θ(n²) by keeping them sorted. Maximum subarray sum in O(n) with divide and conquer |
+| 3 | A binary search tree that rebuilds a subtree as soon as it holds more than c of its parent's nodes. Cost measured for six values of c on five kinds of input |
+
+The showcase page runs ports of all three labs in the browser (they give the same counts as the Python) and shows our measured results.
+
+**Tech:** Python
 
 ---
 

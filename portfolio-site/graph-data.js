@@ -59,6 +59,18 @@ var GRAPH_DATA = {
    ]
   },
   {
+   "id": "D0012E",
+   "name": "D0012E Algorithms and data structures",
+   "group": "courses",
+   "what": "Sorting with two stacks, x + y = z in quadratic time, and a tree that keeps itself balanced.",
+   "topics": [
+    "Python",
+    "Algorithms",
+    "Data structures",
+    "Recursion"
+   ]
+  },
+  {
    "id": "D0013E",
    "name": "D0013E Microcomputer engineering",
    "group": "courses",
