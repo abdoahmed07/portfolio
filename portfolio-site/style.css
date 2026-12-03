@@ -6,7 +6,18 @@
 .lede { color: var(--muted); font-size: 1.125rem; max-width: 40ch; margin: 0 0 32px; }
 .ctas { display: flex; gap: 12px; flex-wrap: wrap; }
 .hero figure { margin: 0; }
-.hero img { border-radius: var(--radius-md); box-shadow: var(--shadow); aspect-ratio: 3 / 2; object-fit: cover; width: 100%; }
+.hero-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.hero-tile {
+    position: relative; display: block; border-radius: var(--radius-md); overflow: hidden;
+    border: 1px solid var(--border); background: #111; box-shadow: var(--shadow);
+    transition: transform .3s var(--ease);
+}
+.hero-tile:hover { transform: translateY(-3px); }
+.hero-tile img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.hero-tile span {
+    position: absolute; left: 8px; bottom: 8px; padding: 3px 10px; border-radius: 999px;
+    background: rgba(0, 0, 0, .72); color: #fff; font-size: 13px; font-weight: 600;
+}
 .hero figcaption { color: var(--muted); font-size: 13px; margin-top: 10px; }
 
 section { padding: 72px 0; border-top: 1px solid var(--border); }
@@ -104,7 +115,7 @@ h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); letter-spacing: -0.025em; line-heigh
     .rise.d2 { animation-delay: .16s; }
 }
 @media (prefers-reduced-motion: reduce) {
-    .app:hover, .card:hover { transform: none; }
+    .app:hover, .card:hover, .hero-tile:hover { transform: none; }
     .card:hover .card-media img, .card:hover .go svg { transform: none; }
 }
 

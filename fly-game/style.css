@@ -10,6 +10,7 @@
     --accent:   #c8f04d;
     --hit:      #e63946;
     --miss:     #aaa;
+    --nav-h:    68px;
     --hud-h:    52px;
     --ctrl-h:   60px;
 
@@ -21,6 +22,7 @@ html, body {
     width: 100%; height: 100%;
     overflow: hidden;
     font-family: var(--font-d);
+    line-height: normal;
     background: var(--bg);
     color: var(--text);
 }
@@ -28,7 +30,7 @@ html, body {
 /* ─── GAME AREA ────────────────────────────────────────────── */
 #container {
     position: fixed;
-    top: var(--hud-h);
+    top: calc(var(--nav-h) + var(--hud-h));
     left: 0;
     right: 0;
     bottom: var(--ctrl-h);
@@ -55,7 +57,7 @@ html, body {
 /* ─── HUD ──────────────────────────────────────────────────── */
 #hud {
     position: fixed;
-    top: 0; left: 0; right: 0;
+    top: var(--nav-h); left: 0; right: 0;
     height: var(--hud-h);
     background: rgba(10,10,10,0.92);
     display: flex;
@@ -266,7 +268,7 @@ html, body {
 /* ─── OVERLAY SCREENS ──────────────────────────────────────── */
 .overlay-screen {
     position: fixed;
-    inset: 0;
+    inset: var(--nav-h) 0 0 0;
     background: #0a0a0a;
     display: flex;
     align-items: center;
@@ -509,7 +511,7 @@ body.shake { animation: shake 0.35s ease; }
 
 /* ─── RESPONSIVE ───────────────────────────────────────────── */
 @media (max-width: 600px) {
-    :root { --hud-h: 48px; --ctrl-h: 56px; }
+    :root { --nav-h: 60px; --hud-h: 48px; --ctrl-h: 56px; }
 
     .hud-val { font-size: 1.15rem; }
 
@@ -518,29 +520,14 @@ body.shake { animation: shake 0.35s ease; }
     .fly { width: 34px; height: 34px; }
 }
 
-.back-to-portfolio {
-    position: fixed;
-    top: 68px;
-    left: 16px;
-    z-index: 200;
-    font-family: 'DM Mono', monospace;
-    font-size: 0.72rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.72);
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.08);
-    padding: 6px 12px;
-    border-radius: 8px;
-    text-decoration: none;
-    transition: color 0.2s, border-color 0.2s, background 0.2s;
-    backdrop-filter: blur(8px);
+/* Site nav, the same bar as on every other page, pinned above the game */
+.fly-top {
+    position: fixed; top: 0; left: 0; right: 0; height: var(--nav-h); z-index: 200;
+    background: var(--bg); border-bottom: 1px solid var(--border);
+    font-family: var(--font-body);
+    --text: #f1f1f3; --muted: #a1a1aa; /* the site's dark theme, so the bar looks like every other page */
 }
-.back-to-portfolio:hover {
-    color: rgba(255,255,255,0.8);
-    border-color: rgba(255,255,255,0.2);
-    background: rgba(255,255,255,0.08);
-}
+.fly-top .site-nav { height: var(--nav-h); }
 
 /* ─── EXTRACTED INLINE STYLES ────────────────────────────── */
 .overlay-title--sm  { font-size: clamp(2rem, 6vw, 3.5rem); }

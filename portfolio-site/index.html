@@ -11,7 +11,11 @@
     <meta property="og:description" content="Course work, games, apps and projects built from scratch.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://abdoahmed07.github.io/portfolio/portfolio-site/index.html">
-    <meta property="og:image" content="https://abdoahmed07.github.io/portfolio/portfolio-site/img/raytracer.jpg">
+    <meta property="og:image" content="https://abdoahmed07.github.io/portfolio/portfolio-site/img/preview.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Hi, I'm Abdalla. Four of my projects: Hifz Tracker, a self-balancing tree, an island counter and a packet analyser.">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/svg+xml" href="../favicon.svg">
     <script>(function(){var t;try{t=localStorage.getItem('theme');}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);})();</script>
     <link rel="stylesheet" href="../shared/site.css">
@@ -42,8 +46,13 @@
                 </div>
             </div>
             <figure class="rise d1">
-                <a href="../ray-tracer/index.html"><img src="img/raytracer.jpg" width="1200" height="801" alt="Hundreds of matte, metal and glass spheres rendered by my ray tracer"></a>
-                <figcaption>Rendered by my ray tracer, written from scratch in C++.</figcaption>
+                <div class="hero-tiles">
+                    <a class="hero-tile" href="../hifz-tracker/index.html"><img src="img/hero-hifz.jpg" width="1120" height="700" alt="Hifz Tracker: a plan for memorizing the whole Quran, with every page as a square and the memorized ones in orange"><span>Hifz Tracker</span></a>
+                    <a class="hero-tile" href="../D0012E/index.html"><img src="img/hero-tree.jpg" width="1120" height="700" alt="A search tree that rebuilds parts of itself to stay short"><span>Self-balancing tree</span></a>
+                    <a class="hero-tile" href="../problem-solving/index.html"><img src="img/hero-islands.jpg" width="1120" height="700" alt="A grid of land and water with each island found in its own color"><span>Island counter</span></a>
+                    <a class="hero-tile" href="../packet-analyser/index.html"><img src="img/hero-packets.jpg" width="1120" height="700" alt="Network packets decoded line by line: TCP, DNS and ICMP"><span>Packet Analyser</span></a>
+                </div>
+                <figcaption>Four of my 25 projects. Click one to open it.</figcaption>
             </figure>
         </div>
 
@@ -80,7 +89,7 @@
                 </div>
                 <div class="apps second">
                     <a class="app" href="../neural-network/index.html">
-                        <img class="shot" src="img/digits.jpg" width="900" height="500" alt="A hand-drawn 4 on a black pad, recognised as 4" loading="lazy">
+                        <img class="shot" src="img/digits.jpg" width="1800" height="1000" alt="A hand-drawn 4 on a black pad, recognised as 4" loading="lazy">
                         <div class="app-body">
                             <h3>Draw a Digit</h3>
                             <p>Draw a number and a neural network I wrote from scratch guesses it as you draw.</p>

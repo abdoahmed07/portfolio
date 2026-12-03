@@ -20,12 +20,12 @@
 .digit-ctrl-btn:hover { color: var(--text); background: rgba(255,255,255,0.08); }
 .digit-status { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); margin-left: auto; }
 
-.digit-body { display: grid; grid-template-columns: 300px 1fr; gap: 0; }
-.digit-canvas-wrap {
-    display: flex; align-items: center; justify-content: center; padding: 24px;
-    border-right: 1px solid var(--border); background: #000;
+.digit-body { display: grid; grid-template-columns: 400px 1fr; gap: 0; }
+.digit-canvas-wrap { border-right: 1px solid var(--border); background: #000; }
+#drawCanvas {
+    display: block; width: 100%; aspect-ratio: 1; height: auto;
+    cursor: crosshair; touch-action: none; background: #000;
 }
-#drawCanvas { border-radius: 8px; cursor: crosshair; touch-action: none; background: #000; }
 
 .digit-results { padding: 20px 24px; display: flex; flex-direction: column; gap: 16px; }
 .digit-pred {
@@ -42,8 +42,8 @@
 .prob-row { display: grid; grid-template-columns: 16px 1fr 42px; align-items: center; gap: 8px; }
 .prob-label { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); text-align: right; }
 .prob-label.top { color: var(--accent); font-weight: 700; }
-.prob-track { height: 8px; background: rgba(255,255,255,0.04); border-radius: 4px; overflow: hidden; }
-.prob-fill { height: 100%; background: var(--border); border-radius: 4px; transition: width 0.25s ease; }
+.prob-track { display: block; height: 8px; background: var(--surface-2); border-radius: 4px; overflow: hidden; }
+.prob-fill { display: block; height: 100%; background: var(--border); border-radius: 4px; transition: width 0.25s ease; }
 .prob-fill.top { background: var(--accent); }
 .prob-pct { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); text-align: right; }
 

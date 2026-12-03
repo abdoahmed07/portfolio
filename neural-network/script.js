@@ -57,30 +57,30 @@ function forward(input784) {
 
 /* ════════════════════════════════════════════════════════════
    DRAWING CANVAS + PREPROCESSING
-   Mirrors webapp/app.py's preprocess_canvas(): find the drawn
-   digit's bounding box, pad it, square it, then resize to 28x28
-   and normalize to [0,1], the exact shape the model expects.
+   The page keeps every stroke you draw as a list of points. To guess,
+   it redraws those strokes the way MNIST digits were made: the digit
+   fits a 20x20 box with a pen about 2 pixels wide, sits in a 28x28
+   image, and is moved so its centre of mass is in the middle.
 ════════════════════════════════════════════════════════════ */
 (function () {
     var canvas = document.getElementById('drawCanvas');
     var ctx = canvas.getContext('2d');
-    var SIZE = 300;
+    var SIZE = 420;
     canvas.width = SIZE; canvas.height = SIZE;
 
+    var PEN = 26;        // pen width on the pad, in canvas pixels
+    var MNIST_PEN = 2;   // pen width in the 28x28 image
+    var ZOOM = 10;       // draw the 28x28 image at 10x, then average it down
+
     var drawing = false;
-    var hasInk = false;
+    var strokes = [];    // [[{x, y}, ...], ...]
 
     function clearCanvas() {
         ctx.fillStyle = '#000';
         ctx.fillRect(0, 0, SIZE, SIZE);
-        hasInk = false;
+        strokes = [];
     }
     clearCanvas();
-
-    ctx.strokeStyle = '#fff';
-    ctx.lineWidth = 18;
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
 
     function pos(e) {
         var rect = canvas.getBoundingClientRect();
@@ -89,32 +89,50 @@ function forward(input784) {
         return { x: (clientX - rect.left) * (SIZE / rect.width), y: (clientY - rect.top) * (SIZE / rect.height) };
     }
 
-    var lastPos = null;
+    function dot(p) {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, PEN / 2, 0, Math.PI * 2);
+        ctx.fillStyle = '#fff';
+        ctx.fill();
+    }
+
     function startDraw(e) {
         e.preventDefault();
         drawing = true;
-        lastPos = pos(e);
-        ctx.beginPath();
-        ctx.arc(lastPos.x, lastPos.y, ctx.lineWidth / 2, 0, Math.PI * 2);
-        ctx.fillStyle = '#fff';
-        ctx.fill();
-        hasInk = true;
+        var p = pos(e);
+        strokes.push([p]);
+        dot(p);
+        schedule();
     }
     function moveDraw(e) {
         if (!drawing) return;
         e.preventDefault();
         var p = pos(e);
+        var stroke = strokes[strokes.length - 1];
+        var last = stroke[stroke.length - 1];
+        ctx.strokeStyle = '#fff';
+        ctx.lineWidth = PEN;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
         ctx.beginPath();
-        ctx.moveTo(lastPos.x, lastPos.y);
+        ctx.moveTo(last.x, last.y);
         ctx.lineTo(p.x, p.y);
         ctx.stroke();
-        lastPos = p;
-        hasInk = true;
+        stroke.push(p);
+        schedule();
     }
     function endDraw() {
         if (!drawing) return;   // mouseup is on window, so ignore clicks that did not start on the canvas
         drawing = false;
         predictLoop();
+    }
+
+    // Guess while drawing, at most once per frame
+    var pending = false;
+    function schedule() {
+        if (pending) return;
+        pending = true;
+        requestAnimationFrame(function () { pending = false; predictLoop(); });
     }
 
     canvas.addEventListener('mousedown', startDraw);
@@ -129,56 +147,67 @@ function forward(input784) {
         showEmptyState();
     });
 
-    /* Crop to the digit's bounding box, pad it, square it, resize to 28x28.
-       Mirrors preprocess_canvas() in webapp/app.py. */
-    function preprocess() {
-        var img = ctx.getImageData(0, 0, SIZE, SIZE);
-        var data = img.data;
-        var threshold = 30;
+    var big = document.createElement('canvas');
+    big.width = big.height = 28 * ZOOM;
+    var bctx = big.getContext('2d');
 
-        var minX = SIZE, maxX = -1, minY = SIZE, maxY = -1;
-        for (var y = 0; y < SIZE; y++) {
-            for (var x = 0; x < SIZE; x++) {
-                var idx = (y * SIZE + x) * 4;
-                var v = data[idx]; // strokes are pure white on black, R channel is enough
-                if (v > threshold) {
-                    if (x < minX) minX = x;
-                    if (x > maxX) maxX = x;
-                    if (y < minY) minY = y;
-                    if (y > maxY) maxY = y;
-                }
+    /* Draw the strokes into a 28x28 image. Point p lands at
+       (p - centre) * scale + 14 + shift, in 28x28 pixels. */
+    function render(cx, cy, scale, dx, dy) {
+        var Z = ZOOM;
+        bctx.fillStyle = '#000';
+        bctx.fillRect(0, 0, big.width, big.height);
+        bctx.strokeStyle = bctx.fillStyle = '#fff';
+        bctx.lineWidth = MNIST_PEN * Z;
+        bctx.lineCap = 'round';
+        bctx.lineJoin = 'round';
+        function X(p) { return ((p.x - cx) * scale + 14 + dx) * Z; }
+        function Y(p) { return ((p.y - cy) * scale + 14 + dy) * Z; }
+        strokes.forEach(function (s) {
+            bctx.beginPath();
+            if (s.length === 1) {
+                bctx.arc(X(s[0]), Y(s[0]), MNIST_PEN * Z / 2, 0, Math.PI * 2);
+                bctx.fill();
+                return;
             }
+            bctx.moveTo(X(s[0]), Y(s[0]));
+            for (var i = 1; i < s.length; i++) bctx.lineTo(X(s[i]), Y(s[i]));
+            bctx.stroke();
+        });
+        // Average each 10x10 block into one pixel, so every browser gives the same result
+        var px = bctx.getImageData(0, 0, big.width, big.height).data;
+        var out = new Float64Array(784);
+        var W = big.width;
+        for (var y = 0; y < 28; y++) for (var x = 0; x < 28; x++) {
+            var sum = 0;
+            for (var yy = 0; yy < Z; yy++) for (var xx = 0; xx < Z; xx++) sum += px[((y * Z + yy) * W + x * Z + xx) * 4];
+            out[y * 28 + x] = sum / (Z * Z * 255);
         }
-        if (maxX < 0) return null; // nothing drawn
+        return out;
+    }
 
-        var h = maxY - minY, w = maxX - minX;
-        var pad = Math.max(Math.floor(Math.max(h, w) * 0.2), 4);
-        minX = Math.max(minX - pad, 0); maxX = Math.min(maxX + pad, SIZE - 1);
-        minY = Math.max(minY - pad, 0); maxY = Math.min(maxY + pad, SIZE - 1);
+    function preprocess() {
+        var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+        strokes.forEach(function (s) {
+            s.forEach(function (p) {
+                if (p.x < minX) minX = p.x; if (p.x > maxX) maxX = p.x;
+                if (p.y < minY) minY = p.y; if (p.y > maxY) maxY = p.y;
+            });
+        });
+        if (minX === Infinity) return null; // nothing drawn
 
-        var cropW = maxX - minX + 1, cropH = maxY - minY + 1;
-        var side = Math.max(cropW, cropH);
+        // The longest side of the digit, pen included, becomes 20 pixels.
+        // A tiny tap is not blown up to fill the box.
+        var side = Math.max(maxX - minX, maxY - minY, SIZE * 0.08);
+        var scale = (20 - MNIST_PEN) / side;
+        var cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
 
-        // Draw the cropped region centered onto a square canvas, then downscale to 28x28
-        var squareCanvas = document.createElement('canvas');
-        squareCanvas.width = side; squareCanvas.height = side;
-        var sctx = squareCanvas.getContext('2d');
-        sctx.fillStyle = '#000';
-        sctx.fillRect(0, 0, side, side);
-        sctx.drawImage(canvas, minX, minY, cropW, cropH,
-            Math.floor((side - cropW) / 2), Math.floor((side - cropH) / 2), cropW, cropH);
-
-        var small = document.createElement('canvas');
-        small.width = 28; small.height = 28;
-        var smctx = small.getContext('2d');
-        smctx.imageSmoothingEnabled = true;
-        smctx.imageSmoothingQuality = 'high';
-        smctx.drawImage(squareCanvas, 0, 0, 28, 28);
-
-        var smallData = smctx.getImageData(0, 0, 28, 28).data;
-        var input = new Float64Array(784);
-        for (var i = 0; i < 784; i++) input[i] = smallData[i * 4] / 255.0; // grayscale, normalized
-        return input;
+        // First pass to find the centre of mass, second pass moves it to the middle
+        var img = render(cx, cy, scale, 0, 0);
+        var m = 0, mx = 0, my = 0;
+        for (var i = 0; i < 784; i++) { m += img[i]; mx += img[i] * (i % 28 + 0.5); my += img[i] * (Math.floor(i / 28) + 0.5); }
+        if (m === 0) return img;
+        return render(cx, cy, scale, 14 - mx / m, 14 - my / m);
     }
 
     function showEmptyState() {
@@ -205,7 +234,7 @@ function forward(input784) {
     }
 
     function predictLoop() {
-        if (!hasInk) { showEmptyState(); return; }
+        if (!strokes.length) { showEmptyState(); return; }
         var input = preprocess();
         if (!input) { showEmptyState(); return; }
 

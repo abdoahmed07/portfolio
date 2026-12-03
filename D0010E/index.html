@@ -1983,7 +1983,24 @@ public abstract class Event implements Comparable&lt;Event&gt; {
 <pre><code class="language-java">class CarWashState extends State {
     private int freeFast, freeSlow;
     private final Queue&lt;Car&gt; queue = new ArrayDeque&lt;&gt;();
-    // ...
+    private double totalIdleTime, totalQueueTime, lastEventTime;
+
+    // Called at the start of every event to accumulate statistics
+    void updateTimes(double now) {
+        double dt = now - lastEventTime;
+        // Every idle machine accumulates idle time
+        totalIdleTime  += dt * (getFreeFast() + getFreeSlow());
+        // Every waiting car accumulates queue time
+        totalQueueTime += dt * queue.size();
+        lastEventTime   = now;
+    }
+
+    // Final statistics output
+    void printSummary() {
+        int entered = totalArrived - totalRejected;
+        double meanQ = (entered == 0) ? 0.0 : (totalQueueTime / entered);
+        view.printSummary(totalIdleTime, totalQueueTime, meanQ, totalRejected);
+    }
 }</code></pre></div>
                 <div id="cL6CLOSE" class="hidden"><div class="code-filename">CloseEvent.java</div>
 <pre><code class="language-java">package carwash;
@@ -2386,26 +2403,6 @@ public class Main {
         sim.run();
     }
 }</code></pre></div>
-    private double totalIdleTime, totalQueueTime, lastEventTime;
-
-    // Called at the start of every event to accumulate statistics
-    void updateTimes(double now) {
-        double dt = now - lastEventTime;
-        // Every idle machine accumulates idle time
-        totalIdleTime  += dt * (getFreeFast() + getFreeSlow());
-        // Every waiting car accumulates queue time
-        totalQueueTime += dt * queue.size();
-        lastEventTime   = now;
-    }
-
-    // Final statistics output
-    void printSummary() {
-        int entered = totalArrived - totalRejected;
-        double meanQ = (entered == 0) ? 0.0 : (totalQueueTime / entered);
-        view.printSummary(totalIdleTime, totalQueueTime, meanQ, totalRejected);
-    }
-}</code></pre></div>
-
             </div>
         </div>
     </div><!-- end lab6-projects -->

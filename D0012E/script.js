@@ -9,6 +9,15 @@ document.querySelectorAll('.tab-btn').forEach(function (btn) {
         document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
     });
 });
+// "Try lab N below" opens that lab's demo and scrolls to it
+document.querySelectorAll('.lab-try').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+        var tab = document.querySelector('.tab-btn[data-tab="' + btn.dataset.go + '"]');
+        tab.click();
+        document.getElementById('demos').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+        tab.focus({ preventScroll: true });
+    });
+});
 var $ = function (id) { return document.getElementById(id); };
 var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 function seg(id, on) {
